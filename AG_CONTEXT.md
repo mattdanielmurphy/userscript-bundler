@@ -1,5 +1,8 @@
 # Project: Userscript Bundler
 
+- Slub integration: `script-source.js` assembles per-script sources from the trusted manifest (including intentional symlinks) for a loopback-only read-only adapter on :3034; `bun run serve-sources` starts it without changing the existing :3033 control API.
+- `bun run publish-public` sends only entries explicitly marked `public: true` (Amazon only), with a personal-endpoint rejection gate. Neither integration rewrites the canonical bundle.
+
 ## Overview
 A tool for bundling userscripts, likely with a watcher and auto-bundling capabilities.
 

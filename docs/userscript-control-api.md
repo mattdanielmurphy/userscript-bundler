@@ -12,6 +12,14 @@ The Userscript Control API is hosted locally by `local-automation-server` at `ht
 
 ## Endpoints
 
+### Slub read-only source adapter (port 3034)
+
+`bun run serve-sources` runs `script-source.js` on **127.0.0.1:3034**. `GET /api/userscripts/source` returns an array with `id`, `name`, `description`, `version`, `matches`, `grants`, `noframes`, `code`, and `updated_at`. Code is assembled from manifest-owned files plus `compat.js`, including grouped/shared files and intentional manifest-owned symlinks. Unsupported wildcard-TLD Chrome match patterns are omitted; explicit domain patterns remain. It reads the current source on each request and never rewrites the bundle.
+
+This is a separate read-only companion because the existing port-3033 control server is managed elsewhere. It does not change that server's authentication or mutation routes. The adapter checks loopback Host, rejects website Origin headers and has no permissive CORS response, path input or write operations. Keep it local; never proxy or tunnel it publicly. Slub's background worker can fetch it with extension host permissions. Its source endpoint includes private scripts for your local dev mode; it is not the curated public feed.
+
+`bun run publish-public` reads only manifest entries with `public: true`, rejects personal endpoint strings, and publishes a complete curated snapshot using `SLUB_PUBLISH_TOKEN` and optional `SLUB_API_URL`. Only Amazon is currently public. Neither command invokes the bundler or changes its canonical output.
+
 ### 1. `GET /api/userscripts`
 Returns a sanitized summary of all manifest-registered scripts, repository HEAD, and dirty working tree status.
 

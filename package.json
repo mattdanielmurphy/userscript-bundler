@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "bun run bundler.cjs",
-    "test": "bun test test/"
+    "test": "bun test test/",
+    "publish-public": "bun run publish-public.js",
+    "serve-sources": "bun run script-source.js"
   },
   "dependencies": {
     "puppeteer-core": "^25.3.0"

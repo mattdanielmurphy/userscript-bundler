@@ -127,7 +127,8 @@
       "https://www.amazon.*/*"
     ],
     "file": "amazon filter.js",
-    "sharedFiles": []
+    "sharedFiles": [],
+    "public": true
   },
   {
     "id": "custom-youtube-iframe-fullscreen",
