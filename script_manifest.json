@@ -202,10 +202,10 @@
   {
     "id": "open-apple-music-links-in-music-app",
     "name": "Open Apple Music Links in App",
-    "description": "Redirect web Apple Music links to macOS Music app",
+    "description": "Clicking an Apple Music web link opens it in Muzak if installed, otherwise in the Music app (Cmd/Ctrl/Shift/Alt and middle clicks stay normal)",
     "kind": "standalone",
     "matches": [
-      "https://music.apple.com/*"
+      "*://*/*"
     ],
     "file": "open-apple-music-links-in-music-app.js",
     "sharedFiles": [],
