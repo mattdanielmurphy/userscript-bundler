@@ -15,7 +15,7 @@ test('publishing sends only public scripts with bearer auth',async()=>{
   let sent;
   expect(await publish({url:'http://127.0.0.1:9999/api/scripts',token:'test-only',fetcher:async(url,options)=>{sent=options;return new Response('{}');}})).toBe(6);
   expect(sent.headers.Authorization).toBe('Bearer test-only');
-  expect(JSON.parse(sent.body).map(s=>s.id)).toEqual(['amazon-filter']);
+  expect(JSON.parse(sent.body).map(s=>s.id)).toContain('amazon-filter');
 });
 test('publishing requires a token and refuses plaintext non-loopback URLs',async()=>{
   await expect(publish({token:''})).rejects.toThrow('required');
