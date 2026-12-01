@@ -139,7 +139,8 @@
       "*://*/*"
     ],
     "file": "custom-youtube-iframe-fullscreen.js",
-    "sharedFiles": []
+    "sharedFiles": [],
+    "public": true
   },
   {
     "id": "rate-your-music-hide-competing-media",
@@ -184,7 +185,8 @@
       "https://aistudio.google.com/*"
     ],
     "file": "fix-aistudio-lag-1.0.user.js",
-    "sharedFiles": []
+    "sharedFiles": [],
+    "public": true
   },
   {
     "id": "torrentmac",
@@ -206,7 +208,8 @@
       "https://music.apple.com/*"
     ],
     "file": "open-apple-music-links-in-music-app.js",
-    "sharedFiles": []
+    "sharedFiles": [],
+    "public": true
   },
   {
     "id": "forbes",
@@ -250,7 +253,8 @@
       "https://openrouter.ai/settings/credits"
     ],
     "file": "openrouter-credit-reminder.user.js",
-    "sharedFiles": []
+    "sharedFiles": [],
+    "public": true
   },
   {
     "id": "auto-redirect-paywalls",
@@ -284,7 +288,8 @@
       "https://xkcd.com/*"
     ],
     "file": "xkcd-explain.user.js",
-    "sharedFiles": []
+    "sharedFiles": [],
+    "public": true
   },
   {
     "id": "strip-territorial-acknowledgements",

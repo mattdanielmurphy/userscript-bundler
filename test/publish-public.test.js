@@ -1,18 +1,19 @@
 import {test,expect} from 'bun:test';
 import {publicPayload,publish} from '../publish-public.js';
 import {sourceScripts,sourceHandler} from '../script-source.js';
-test('only the vetted Amazon script is public and its source passes privacy filter',async()=>{
+test('only the vetted scripts are public and its source passes privacy filter',async()=>{
   const scripts=await sourceScripts({publicOnly:true});
-  expect(scripts.map(s=>s.id)).toEqual(['amazon-filter']);
-  expect(publicPayload(scripts)).toHaveLength(1);
-  expect(scripts[0].matches).not.toContain('https://www.amazon.*/*');
+  const VETTED=['amazon-filter','custom-youtube-iframe-fullscreen','fix-aistudio-lag','open-apple-music-links-in-music-app','openrouter-credit-reminder','xkcd-explain'];
+  expect(scripts.map(s=>s.id).sort()).toEqual(VETTED);
+  expect(publicPayload(scripts)).toHaveLength(VETTED.length);
+  expect(scripts.find(s=>s.id==='amazon-filter').matches).not.toContain('https://www.amazon.*/*');
 });
 test('personal endpoints are rejected case insensitively',()=>{
   for(const code of ['https://yt.mattmurphy.ca','UALBERTA','http://127.0.0.1:3033']) expect(()=>publicPayload([{id:'x',code}])).toThrow('Refusing');
 });
 test('publishing sends only public scripts with bearer auth',async()=>{
   let sent;
-  expect(await publish({url:'http://127.0.0.1:9999/api/scripts',token:'test-only',fetcher:async(url,options)=>{sent=options;return new Response('{}');}})).toBe(1);
+  expect(await publish({url:'http://127.0.0.1:9999/api/scripts',token:'test-only',fetcher:async(url,options)=>{sent=options;return new Response('{}');}})).toBe(6);
   expect(sent.headers.Authorization).toBe('Bearer test-only');
   expect(JSON.parse(sent.body).map(s=>s.id)).toEqual(['amazon-filter']);
 });
