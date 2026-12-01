@@ -7,3 +7,5 @@ node_modules/
 userscript_bundle.js
 PENDING_CHANGES.md.helm-diag/
 tmp/
+.env
+.env.*
