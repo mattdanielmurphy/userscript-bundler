@@ -36,9 +36,9 @@ echo ""
 
 # Test 4: Check if bundle was updated
 echo "Test 4: Checking bundle timestamp..."
-if [ -f "userscript_bundle.js" ]; then
+if [ -f "userscript_bundle.user.js" ]; then
     echo "✅ Bundle file exists"
-    echo "Last modified: $(stat -f "%Sm" userscript_bundle.js)"
+    echo "Last modified: $(stat -f "%Sm" userscript_bundle.user.js)"
 else
     echo "❌ Bundle file not found"
 fi

@@ -20,7 +20,7 @@ Install one master userscript in Tampermonkey:
 // @description  Loads local userscripts from bundle in ~/projects/userscript-bundler
 // @match        *://*/*
 // @run-at       document-start
-// @require      file:///Users/matt/projects/userscript-bundler/userscript_bundle.js
+// @require      file:///Users/matt/projects/userscript-bundler/userscript_bundle.user.js
 // @grant        GM.getValue
 // @grant        GM.setValue
 // @grant        GM.xmlHttpRequest

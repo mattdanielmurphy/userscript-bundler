@@ -97,7 +97,7 @@ Requests a targeted Git rollback of only the specified script's source paths.
 5. Creates a checkpoint ref `userscript-control/pre-restore/<timestamp>-<script-id>`.
 6. Executes `git restore --source <commitSha> -- <allowedPaths>`.
 7. Executes `pnpm build`. If build fails, rolls back source files to pre-restore state and returns error.
-8. Stages restored paths and `userscript_bundle.js`.
+8. Stages restored paths and `userscript_bundle.user.js`.
 9. Creates new rollback commit: `rollback(<script-id>): restore sources from <shortSha>`.
 10. Releases lock.
 

@@ -32,8 +32,8 @@ test("Script Manifest Integrity", (t) => {
 })
 
 test("Bundle Output Generation", (t) => {
-	const bundlePath = path.join(process.cwd(), "userscript_bundle.js")
-	assert.ok(fs.existsSync(bundlePath), "userscript_bundle.js created")
+	const bundlePath = path.join(process.cwd(), "userscript_bundle.user.js")
+	assert.ok(fs.existsSync(bundlePath), "userscript_bundle.user.js created")
 
 	const bundleContent = fs.readFileSync(bundlePath, "utf8")
 	assert.ok(bundleContent.includes("Userscript Control Center"), "Control Center included in bundle")
@@ -41,7 +41,7 @@ test("Bundle Output Generation", (t) => {
 })
 
 test("URL Pattern Matching & Frame Restriction Logic", (t) => {
-	const bundlePath = path.join(process.cwd(), "userscript_bundle.js")
+	const bundlePath = path.join(process.cwd(), "userscript_bundle.user.js")
 	const bundleContent = fs.readFileSync(bundlePath, "utf8")
 
 	// Verify matchesPattern function exists in bundle and regex glob logic is included

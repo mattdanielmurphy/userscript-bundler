@@ -74,7 +74,7 @@ Run the test script to verify everything works:
 1. **Edit a userscript** in the `userscripts/` directory
 2. **Save the file** - the watcher detects the change
 3. **Wait 1 second** - debouncing prevents rapid rebuilds
-4. **Bundle updates** - `userscript_bundle.js` is automatically regenerated
+4. **Bundle updates** - `userscript_bundle.user.js` is automatically regenerated
 5. **Check logs** - see the activity in `watcher.log`
 
 ## 🎯 Integration with Your Existing Setup

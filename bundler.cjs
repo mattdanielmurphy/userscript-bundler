@@ -15,8 +15,12 @@ const vm = require("vm")
 
 // Constants
 const MANIFEST_FILE = "script_manifest.json"
-const OUTPUT_FILE = "userscript_bundle.js"
-const OUTPUT_USER_FILE = "userscript_bundle.user.js"
+// The one canonical bundle. It is tracked in git, so a cleanup of ignored files can never delete it.
+// README's master userscript @requires this exact file (test/readme-require.test.js guards that).
+const OUTPUT_FILE = "userscript_bundle.user.js"
+const OUTPUT_USER_FILE = OUTPUT_FILE
+// Copy for old master scripts and tools still pointing at the .js name. Never point anything new at it.
+const LEGACY_OUTPUT_FILE = "userscript_bundle.js"
 const SOURCE_DIR = "./"
 const USERSCRIPTS_DIR = "./userscripts/"
 const ICLOUD_USERSCRIPTS_DIR = path.join(process.env.HOME || "/Users/matt", "Library/Mobile Documents/com~apple~CloudDocs/Userscripts")
@@ -918,7 +922,7 @@ window.${functionName} = ${functionName};
 		// Step 6: Write output file
 		console.log(`💾 Writing bundle to: ${OUTPUT_FILE}`)
 		fs.writeFileSync(OUTPUT_FILE, bundleCode, "utf8")
-		fs.writeFileSync(OUTPUT_USER_FILE, bundleCode, "utf8")
+		fs.writeFileSync(LEGACY_OUTPUT_FILE, bundleCode, "utf8")
 
 		const stats = fs.statSync(OUTPUT_FILE)
 		console.log("🎉 Bundling completed successfully!")
