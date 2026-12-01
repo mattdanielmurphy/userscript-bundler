@@ -328,5 +328,16 @@
       "aa-3d-chart/01-aa-3d-chart.js"
     ],
     "sharedFiles": []
+  },
+  {
+    "id": "asana-slub-button",
+    "name": "Asana: Open in Slub Code button",
+    "description": "Adds a ▶ button beside the assignee and due date on Asana board cards that opens the card's Slub Code thread",
+    "kind": "standalone",
+    "matches": [
+      "https://app.asana.com/*"
+    ],
+    "file": "asana-slub-button.user.js",
+    "sharedFiles": []
   }
 ]
