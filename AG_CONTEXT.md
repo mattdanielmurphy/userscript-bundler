@@ -40,3 +40,5 @@ A tool for bundling userscripts, likely with a watcher and auto-bundling capabil
 - GM storage: `yt_filler_enabled`, `yt_filler_taste` (empty = default), `yt_filler_cache` (videoId → {taste hash, skips}; max 300; re-runs only if taste changes). Menu commands: edit taste notes, re-analyze this video.
 - Pure helpers sit between `// <filler-core>` markers; `test/youtube-filler.test.js` evaluates that block directly.
 - TODO (later): local video files.
+- **AA coding frontier (`userscripts/aa-frontier/`, 2026-12-23)**: filters artificialanalysis.ai/agents/coding-agents to OpenAI + Anthropic within 3 index points of the best score at that cost or less. The rule lives only in `00-core.js`; ai-os `scripts/coding_frontier.mjs` imports it for the daily model check, so don't move that file. No model names in code. Check against the live page: `node test/aa-frontier.live.mjs [shot.png]` (headless).
+- **AA data moves**: page data is read from React; cost per task went from `.total` to `.cost.total` in Dec 2026 and silently emptied the homepage chart.

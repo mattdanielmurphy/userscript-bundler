@@ -1093,10 +1093,10 @@ ns["Chart3D"] = api;
 						models: v.allPageModels.map((m) => ({
 							id: m.id, slug: m.slug, shortName: m.shortName || m.name, released: m.releaseDate || null,
 							creator: m.creator ? m.creator.name : "Other",
-							family: m.release && m.release.name, deprecated: !!(m.release && dep.has(m.release.slug)),
+							family: m.release && m.release.name, deprecated: !!m.deprecated || !!(m.release && dep.has(m.release.slug)),
 							isDefault: !!m.chartDefaultSelected,
 							score: m.intelligenceIndex,
-							cost: m.intelligenceIndexCostPerTask ? m.intelligenceIndexCostPerTask.total : null,
+							cost: ((c) => (c ? (c.cost || c).total ?? null : null))(m.intelligenceIndexCostPerTask), // AA moved it from .total to .cost.total (Dec 2026)
 							seconds: m.intelligenceIndexTimePerTask,
 						})),
 						selected: v.selectedPageModels.map((m) => m.slug),

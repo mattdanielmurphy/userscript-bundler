@@ -330,6 +330,21 @@
     "sharedFiles": []
   },
   {
+    "id": "aa-frontier",
+    "name": "Artificial Analysis Coding Frontier",
+    "description": "On Artificial Analysis's Coding Agent Index: only OpenAI and Anthropic, every effort level, on or near the score-for-cost frontier, with time per task on each label",
+    "kind": "grouped",
+    "matches": [
+      "https://artificialanalysis.ai/*"
+    ],
+    "noframes": true,
+    "files": [
+      "aa-frontier/00-core.js",
+      "aa-frontier/01-frontier.js"
+    ],
+    "sharedFiles": []
+  },
+  {
     "id": "asana-slub-button",
     "name": "Asana: Open in Slub Code button",
     "description": "Adds a ▶ button beside the assignee and due date on Asana board cards that opens the card's Slub Code thread",
