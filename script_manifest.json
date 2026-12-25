@@ -337,6 +337,7 @@
     "matches": [
       "https://artificialanalysis.ai/*"
     ],
+    "public": true,
     "noframes": true,
     "files": [
       "aa-frontier/00-core.js",
