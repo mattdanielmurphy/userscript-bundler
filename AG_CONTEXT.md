@@ -1,6 +1,7 @@
 # Project: Userscript Bundler
 
 - Slub integration: `script-source.js` assembles per-script sources from the trusted manifest (including intentional symlinks) for a loopback-only read-only adapter on :3034; `bun run serve-sources` starts it without changing the existing :3033 control API.
+- Slub replaces Tampermonkey (2026-12-25): launch agent `com.mattmurphy.userscript-sources` serves every script to the Slub extension on this Mac. Manifest `defaultOff` = starts switched off; `world: "page"` = needs the page's own objects. A script with a missing file is skipped and logged in `tmp/sources.log`; `@require` libraries are cached in `tmp/requires`. Check: `bun test/all-scripts.slub.mjs [url…]`.
 - `bun run publish-public` sends only entries explicitly marked `public: true` (list in `test/publish-public.test.js`), with a personal-endpoint rejection gate. Neither integration rewrites the canonical bundle.
 
 ## Overview

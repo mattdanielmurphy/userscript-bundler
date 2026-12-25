@@ -1,9 +1,22 @@
-import {readFile, realpath} from 'node:fs/promises';
+import {mkdir, readFile, realpath, writeFile} from 'node:fs/promises';
 import {resolve, sep} from 'node:path';
 export const ROOT = import.meta.dir;
 export function validMatch(m) {
   return m === '<all_urls>' || /^(https?|\*):\/\/(\*|(?:\*\.)?[a-zA-Z0-9.-]+)\/.*$/.test(m);
 }
+// @require libraries, fetched once and kept in tmp/requires (their addresses carry fixed versions).
+async function library(root,url) {
+  if(!/^https:\/\/cdn\.jsdelivr\.net\/npm\/[^@]+@\d+\.\d+\.\d+\//.test(url)) throw Error(`Unsupported @require: ${url}`);
+  const dir=resolve(root,'tmp/requires'), file=resolve(dir,url.slice(url.indexOf('/npm/')+5).replace(/[^\w.@-]/g,'_'));
+  try{return await readFile(file,'utf8');}catch{}
+  const response=await fetch(url,{signal:AbortSignal.timeout(20000)});
+  if(!response.ok) throw Error(`${url} returned ${response.status}`);
+  const code=await response.text();
+  await mkdir(dir,{recursive:true}); await writeFile(file,code);
+  return code;
+}
+// Same timing as the bundle: document-start at once, otherwise when the page's HTML is in.
+const RUN_AT={'document-start':'document_start','document-end':'document_end','document-idle':'document_idle'};
 export async function sourceScripts({root=ROOT, publicOnly=false}={}) {
   const manifest=JSON.parse(await readFile(resolve(root,'script_manifest.json'),'utf8'));
   const base=await realpath(resolve(root,'userscripts'));
@@ -16,7 +29,7 @@ export async function sourceScripts({root=ROOT, publicOnly=false}={}) {
     return readFile(path,'utf8');
   };
   const compat=await read('compat.js');
-  return Promise.all(manifest.filter(s=>!publicOnly || s.public===true).map(async entry=> {
+  const load=async entry=> {
     const files=entry.files || [entry.file];
     const chunks=await Promise.all([...new Set([...(entry.sharedFiles||[]),...files])].map(read));
     const source=chunks.join('\n;\n');
@@ -24,8 +37,14 @@ export async function sourceScripts({root=ROOT, publicOnly=false}={}) {
     const metadata=key=>[...headers.matchAll(new RegExp('^//\\s*@'+key+'\\s+(.+)$','gm'))].map(m=>m[1].trim());
     const matches=[...new Set((entry.matches?.length ? entry.matches : metadata('match')).filter(validMatch))];
     if(!matches.length) throw Error(`No supported Chrome matches for ${entry.id}`);
-    return {id:entry.id,name:entry.name,description:entry.description||'',version:metadata('version')[0]||'0.0.0',matches,grants:[...new Set(metadata('grant'))],noframes:!!entry.noframes,code:`${compat}\n;\n${source}`,updated_at:new Date().toISOString()};
-  }));
+    const libraries=publicOnly ? [] : await Promise.all(metadata('require').map(url=>library(root,url)));
+    const local=publicOnly ? {} : {public:entry.public===true,runAt:RUN_AT[metadata('run-at')[0]]||'document_end',world:entry.world,defaultOff:!!entry.defaultOff};
+    return {...local,id:entry.id,name:entry.name,description:entry.description||'',version:metadata('version')[0]||'0.0.0',matches,grants:[...new Set(metadata('grant'))],noframes:!!entry.noframes,code:[...libraries,compat,source].join('\n;\n'),updated_at:new Date().toISOString()};
+  };
+  const wanted=manifest.filter(s=>!publicOnly || s.public===true);
+  if(publicOnly) return Promise.all(wanted.map(load));
+  // One broken or missing script must not take the others down.
+  return (await Promise.all(wanted.map(entry=>load(entry).catch(e=>{console.error(`Skipped ${entry.id}: ${e.code||e.message}`);})))).filter(Boolean);
 }
 export function sourceHandler(options={}) {
   return async req=> {

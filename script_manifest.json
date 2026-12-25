@@ -1,6 +1,7 @@
 [
   {
     "id": "userscript-control-center",
+    "defaultOff": true,
     "name": "Userscript Control Center",
     "description": "Embedded cross-site Control Center dialog and hotkey overlay",
     "kind": "standalone",
@@ -13,6 +14,7 @@
   },
   {
     "id": "gemini-enhancements",
+    "world": "page",
     "name": "Gemini Enhancements",
     "description": "Timestamps, thread token counter, private local Markdown archiving, prompt tools, model optimizer, and terminal command execution for Gemini",
     "kind": "grouped",
@@ -62,6 +64,7 @@
   },
   {
     "id": "youtube-master",
+    "world": "page",
     "name": "YouTube Master Script",
     "description": "Custom YouTube controls, transcript extractor, and player enhancements",
     "kind": "standalone",
@@ -258,6 +261,7 @@
   },
   {
     "id": "auto-redirect-paywalls",
+    "defaultOff": true,
     "name": "Auto Redirect Paywalls to Archive",
     "description": "Automatically redirects paywalled news sites to archive.ph",
     "kind": "standalone",
@@ -304,6 +308,7 @@
   },
   {
     "id": "dom-automation-recorder",
+    "defaultOff": true,
     "name": "DOM Action Recorder & Automation Generator",
     "description": "Cross-domain action recorder for form clicks, inputs, dropdowns, and redirects with Playwright/Puppeteer script generation",
     "kind": "standalone",
@@ -347,6 +352,7 @@
   },
   {
     "id": "asana-slub-button",
+    "world": "page",
     "name": "Asana: Open in Slub Code button",
     "description": "Adds a ▶ button beside the assignee and due date on Asana board cards that opens the card's Slub Code thread",
     "kind": "standalone",

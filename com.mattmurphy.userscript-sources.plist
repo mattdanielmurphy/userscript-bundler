@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Serves the scripts in this folder to the Slub Chrome extension on this Mac only (127.0.0.1:3034, read-only). -->
+    <key>Label</key><string>com.mattmurphy.userscript-sources</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/matt/.bun/bin/bun</string>
+        <string>/Users/matt/projects/userscript-bundler/script-source.js</string>
+    </array>
+    <key>WorkingDirectory</key><string>/Users/matt/projects/userscript-bundler</string>
+    <key>KeepAlive</key><true/>
+    <key>RunAtLoad</key><true/>
+    <key>StandardOutPath</key><string>/Users/matt/projects/userscript-bundler/tmp/sources.log</string>
+    <key>StandardErrorPath</key><string>/Users/matt/projects/userscript-bundler/tmp/sources.log</string>
+</dict>
+</plist>
