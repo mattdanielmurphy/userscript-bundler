@@ -4,7 +4,7 @@ import { readFileSync } from "fs";
 const src = readFileSync(new URL("../userscripts/rym.user.js", import.meta.url), "utf8");
 const core = src.slice(src.indexOf("// <rym-core>"), src.indexOf("// </rym-core>"));
 const port = 9334, prof = `${process.env.TMPDIR}/rym-parse-profile`;
-const p = Bun.spawn(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", `--user-data-dir=${prof}`, `--remote-debugging-port=${port}`, "--headless=new", "about:blank"], { stderr: "ignore" });
+const p = Bun.spawn(["/Users/matt/projects/ai-os/bin/test-browser", `--user-data-dir=${prof}`, `--remote-debugging-port=${port}`, "--headless=new", "about:blank"], { stderr: "ignore" });
 let tabs: any[] = [];
 for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); if (tabs.length) break; } catch {} await Bun.sleep(250); }
 const ws = new WebSocket(tabs.find((t) => t.type === "page").webSocketDebuggerUrl);

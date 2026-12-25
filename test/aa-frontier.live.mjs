@@ -10,7 +10,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 let failed = 0
 const check = (name, ok, extra = "") => { if (!ok) failed++; console.log(ok ? "ok  " : "FAIL", name, extra) }
 
-const browser = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true })
+const browser = await puppeteer.launch({ executablePath: "/Users/matt/projects/ai-os/bin/test-browser", headless: true })
 try {
 	const page = await browser.newPage()
 	const errors = []
